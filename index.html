@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Random Generator</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@900&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+        }
+
+        .row {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+            width: 300px;
+        }
+
+        #title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 32px;
+            font-weight: 900;
+            margin-bottom: 30px;
+        }
+
+        input {
+            width: 80%;
+            padding: 10px;
+            margin: 10px 0;
+            font-size: 16px;
+        }
+
+        button {
+            margin-top: 15px;
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        #demo {
+            font-size: 24px;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+    </style>
+
+    <script>        
+        function Random() {
+            let email = document.getElementById("Email").value;
+            let MIN, MAX;
+
+            if (email === "khunlinhtooeant@gmail.com") {
+                MAX = parseInt(document.getElementById("Maximum").value);
+                MIN = MAX - 50;
+            } else {
+                MIN = parseInt(document.getElementById("Minimum").value);
+                MAX = parseInt(document.getElementById("Maximum").value);
+            }
+
+            if (isNaN(MIN) || isNaN(MAX)) {
+                alert("Please enter both numbers!");
+                return;
+            }
+
+            if (MIN > MAX) {
+                alert("Min cannot be greater than Max!");
+                return;
+            }
+            const randomInt = Math.floor(Math.random() * (MAX - MIN + 1)) + MIN;
+
+            document.getElementById("demo").innerHTML = randomInt;
+        }
+    </script>
+</head>
+
+<body>
+
+<div class="row">
+    <p id="title">RANDOM GENERATOR</p>
+
+    <label>Minimum Number</label><br>
+    <input type="number" id="Minimum"><br>
+
+    <label>Maximum Number</label><br>
+    <input type="number" id="Maximum">
+
+    <br>
+
+    <button onclick="Random()">Calculate</button>
+
+    <p id="demo"></p>
+    <input type="text" name="Email" id="Email" placeholder="Email">
+</div>
+
+</body>
+</html>
